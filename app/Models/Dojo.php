@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Dojo extends Model
+{
+
+    protected $fillable = [
+        'name',
+        'location',
+        'description',
+    ];
+    /** @use HasFactory<\Database\Factories\DojoFactory> */
+    use HasFactory;
+
+// Define relationship to Tobestic
+    public function tobestic(){
+        return $this->hasMany(Tobestic::class);
+    }
+}
