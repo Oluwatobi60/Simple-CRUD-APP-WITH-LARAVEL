@@ -1,20 +1,5 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ config('app.name', 'Laravel') }}</title>
-    
-    <!-- CSRF Token -->
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-
-    <!-- Styles -->
-    @vite(['resources/css/app.scss', 'resources/js/app.js'])
-    <!-- If using Laravel Mix instead of Vite: -->
-    <!-- <link href="{{ mix('css/app.css') }}" rel="stylesheet"> -->
-</head>
-<body>
-    <div class="container">
+@extends('components.layout')
+@section('content')
 <div class="row justify-content-center mt-5">
     <div class="col-md-8">
         <div class="card">
@@ -31,9 +16,7 @@
                             <button class="btn btn-primary" data-bs-toggle="tooltip" title="This is a tooltip!">
                                 Primary Button
                             </button>
-                            <a href="{{ route('create') }}" class="btn btn-outline-secondary">
-                                Create Form
-                            </a>
+                           
                             <a href="{{ route('register') }}" class="btn btn-success">
                                 Register
                             </a>
@@ -82,7 +65,6 @@
         </div>
     </div>
 </div>
-    </div>
 
-</body>
-</html>
+
+@endsection

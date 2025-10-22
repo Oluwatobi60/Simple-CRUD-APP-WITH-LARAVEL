@@ -31,18 +31,30 @@
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
+                        <!-- Guest Links -->
+                        @guest
                         <li class="nav-item">
                             <a class="nav-link" href="{{ url('/') }}">Home</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('about') }}">About</a>
                         </li>
-
-                       {{--  <li class="nav-item">
-                            <a class="nav-link" href="{{ route('staff') }}">Our Staff</a>
+                        @endguest
+                        <!-- Auth Links -->
+                        
+                        @auth
+                         
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('staff') }}">Staff</a>
                         </li>
- --}}
-                    
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('create') }}">Create Form</a>
+                        </li>
+                        
+                        <span class="navbar-text">
+                          Hi there, {{ Auth::user()->name }}
+                        </span>
                     </ul>
                 </div>
             </div>
@@ -51,6 +63,7 @@
                 @csrf
                 <button type="submit" class="btn btn-outline-light me-2">Logout</button>
             </form>
+            @endauth
         </nav>
 
         <!-- Main Content -->

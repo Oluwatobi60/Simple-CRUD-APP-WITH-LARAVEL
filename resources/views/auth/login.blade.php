@@ -1,20 +1,5 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ config('app.name', 'Laravel') }}</title>
-    
-    <!-- CSRF Token -->
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-
-    <!-- Styles -->
-    @vite(['resources/css/app.scss', 'resources/js/app.js'])
-    <!-- If using Laravel Mix instead of Vite: -->
-    <!-- <link href="{{ mix('css/app.css') }}" rel="stylesheet"> -->
-</head>
-<body>
-    <div class="container">
+@extends('components.layout')
+@section('content')
         <div class="row justify-content-center m-auto mt-5">
 <div class="row justify-content-center">
     <div class="col-md-6">
@@ -38,13 +23,22 @@
                     </div>
 
                     <button type="submit" class="btn btn-primary">Login</button>
+
+                    <!-- Display Validation Errors -->
+                    @if ($errors->any())
+                        <div class="alert alert-danger mt-3">
+                            <ul class="mb-0">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
                 </form>
             </div>
         </div>
     </div>
 </div>
 
-{{-- @endsection --}}
-    </div>
-</body>
-</html>
+@endsection
+   

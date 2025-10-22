@@ -54,6 +54,7 @@ class AuthController extends Controller
             return redirect()->route('staff')->with('success', 'Login successful!');
         }
 
+        
         return back()->withErrors([
             'email' => 'The provided credentials do not match our records.',
         ]);
