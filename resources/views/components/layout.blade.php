@@ -38,12 +38,19 @@
                             <a class="nav-link" href="{{ route('about') }}">About</a>
                         </li>
 
-                        <li class="nav-item">
+                       {{--  <li class="nav-item">
                             <a class="nav-link" href="{{ route('staff') }}">Our Staff</a>
                         </li>
+ --}}
+                    
                     </ul>
                 </div>
             </div>
+
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="btn btn-outline-light me-2">Logout</button>
+            </form>
         </nav>
 
         <!-- Main Content -->
